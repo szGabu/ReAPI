@@ -303,6 +303,9 @@
     <ClInclude Include="..\include\cssdk\engine\rehlds_api.h">
       <Filter>include\cssdk\engine</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\cssdk\engine\rehlds_studio.h">
+      <Filter>include\cssdk\engine</Filter>
+    </ClInclude>
     <ClInclude Include="..\include\cssdk\engine\rehlds_interfaces.h">
       <Filter>include\cssdk\engine</Filter>
     </ClInclude>

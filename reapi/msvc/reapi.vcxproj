@@ -158,6 +158,7 @@
     <ClInclude Include="..\include\cssdk\engine\progs.h" />
     <ClInclude Include="..\include\cssdk\engine\rehlds_api.h" />
     <ClInclude Include="..\include\cssdk\engine\rehlds_interfaces.h" />
+    <ClInclude Include="..\include\cssdk\engine\rehlds_studio.h" />
     <ClInclude Include="..\include\cssdk\engine\Sequence.h" />
     <ClInclude Include="..\include\cssdk\engine\shake.h" />
     <ClInclude Include="..\include\cssdk\engine\spritegn.h" />

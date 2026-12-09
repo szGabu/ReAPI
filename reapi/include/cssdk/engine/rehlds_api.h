@@ -36,6 +36,7 @@
 #include "model.h"
 #include "ObjectList.h"
 #include "pr_dlls.h"
+#include "rehlds_studio.h"
 
 #define REHLDS_API_VERSION_MAJOR 3
 #define REHLDS_API_VERSION_MINOR 18
@@ -269,9 +270,9 @@ typedef IVoidHookChainRegistry<sizebuf_t *> IRehldsHookRegistry_SV_SendResources
 typedef IVoidHookChain<model_t *, float, int, const vec_t *, const vec_t *, const unsigned char *, const unsigned char *, int, const edict_t *> IRehldsHook_SV_StudioSetupBones;
 typedef IVoidHookChainRegistry<model_t *, float, int, const vec_t *, const vec_t *, const unsigned char *, const unsigned char *, int, const edict_t *> IRehldsHookRegistry_SV_StudioSetupBones;
 
-// SV_TestEntityPosition hook
-typedef IHookChain<edict_t *, edict_t *> IRehldsHook_SV_TestEntityPosition;
-typedef IHookChainRegistry<edict_t *, edict_t *> IRehldsHookRegistry_SV_TestEntityPosition;
+//SV_TestEntityPosition hook
+typedef IHookChain<edict_t*, edict_t*> IRehldsHook_SV_TestEntityPosition;
+typedef IHookChainRegistry<edict_t*, edict_t*> IRehldsHookRegistry_SV_TestEntityPosition;
 
 class IRehldsHookchains {
 public:
@@ -448,6 +449,14 @@ struct RehldsFuncs_t {
 
 	// Pause
 	void(*SetServerPause)(bool status);
+
+	// Info buffers
+	// Sets the value of a key in an info buffer of the engine, by the limits and rules of the engine.
+	// Returns whether the key was set.
+	bool(*Info_SetBufferValue)(char *infobuffer, const char *key, const char *value);
+
+	// The size of an info buffer of the engine
+	size_t(*Info_GetBufferSize)(const char *infobuffer);
 };
 
 class IRehldsApi {
@@ -462,6 +471,7 @@ public:
 	virtual IRehldsServerData* GetServerData() = 0;
 	virtual IRehldsFlightRecorder* GetFlightRecorder() = 0;
 	virtual IMessageManager *GetMessageManager() = 0;
+	virtual IRehldsStudio *GetStudio() = 0;
 };
 
 #define VREHLDS_HLDS_API_VERSION "VREHLDS_HLDS_API_VERSION001"
