@@ -262,10 +262,10 @@ edict_t *SV_TestEntityPosition(IRehldsHook_SV_TestEntityPosition* chain, edict_t
 {
 	auto original = [chain](int _ent)
 	{
-		return indexOfEdict(chain->callNext(edictByIndexAmx(_ent)));
+		return indexOfEdictAmx(chain->callNext(edictByIndexAmx(_ent)));
 	};
 
-	return edictByIndexAmx(callForward<int>(RH_SV_TestEntityPosition, original, indexOfEdict(ent)));
+	return edictByIndexAmx(callForward<int>(RH_SV_TestEntityPosition, original, indexOfEdictAmx(ent)));
 }
 
 /*
